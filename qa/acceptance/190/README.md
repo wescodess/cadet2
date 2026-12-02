@@ -52,10 +52,11 @@ keeps traces, videos and screenshots. Its shared fixture fails console errors,
 unhandled exceptions and unexpected HTTP/request failures. Expected 404s, the
 ordinary Client's admin-access denial, and documented navigation cancellations
 remain explicit.
-Both browser journeys also list `ERR_ABORTED` for a Nuxt JavaScript module requested by an
-earlier document and canceled by a later explicit navigation. The observer
-records that cancellation; it still fails script failures in the current
-document, console errors, exceptions and all other unexpected request failures.
+Both browser journeys also list `ERR_ABORTED` for a Nuxt JavaScript module or
+session GET requested before a later explicit document navigation. Request start
+times establish which document was being replaced, independent of observer
+delivery order. The observer records both timestamps; it still fails current-document
+request failures, console errors, exceptions and all other unexpected request failures.
 
 The HTTP matrix adds the normal same-origin header to the malformed auth POST
 so it reaches the specified 400. A returned unknown-auth 404 must preserve its

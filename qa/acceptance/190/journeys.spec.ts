@@ -9,16 +9,17 @@ const runtime = z.string().min(1).parse(process.env.QA_RUNTIME_DIR)
 const accountSchema = z.object({ email: z.string(), password: z.string(), userId: z.string() })
 const visits = new WeakMap<Page, number>()
 async function visit(page: Page, url: string) {
-  visits.set(page, (visits.get(page) ?? 0) + 1)
+  visits.set(page, Date.now())
   return page.goto(url)
 }
-function retiredScript(request: Request, epoch: number | undefined, page: Page) {
+function retiredRequest(request: Request, page: Page) {
+  const p = new URL(request.url()).pathname
   return (
     request.method() === 'GET' &&
-    request.resourceType() === 'script' &&
-    /^\/_nuxt\/[^/]+\.js$/.test(new URL(request.url()).pathname) &&
-    epoch !== undefined &&
-    epoch < (visits.get(page) ?? 0)
+    ((request.resourceType() === 'script' && /^\/_nuxt\/[^/]+\.js$/.test(p)) ||
+      p === '/api/auth/get-session') &&
+    request.timing().startTime > 0 &&
+    request.timing().startTime < (visits.get(page) ?? 0)
   )
 }
 const test = base.extend<{ observed: undefined }>({
@@ -30,12 +31,15 @@ const test = base.extend<{ observed: undefined }>({
       }
       const errors: string[] = []
       const network: { path: string; status: number }[] = []
-      const cancellations: { path: string; reason: string }[] = []
+      const cancellations: {
+        path: string
+        reason: string
+        requestStart: number
+        navigationStart: number
+      }[] = []
       const allowsRetiredScripts = ['J190-03', 'J190-04'].some((name) =>
         info.title.startsWith(name),
       )
-      const requestVisits = new WeakMap<Request, number>()
-      page.on('request', (r) => requestVisits.set(r, visits.get(page) ?? 0))
       page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`))
       page.on('console', (m) => {
         if (
@@ -52,11 +56,13 @@ const test = base.extend<{ observed: undefined }>({
         if (
           allowsRetiredScripts &&
           r.failure()?.errorText === 'net::ERR_ABORTED' &&
-          retiredScript(r, requestVisits.get(r), page)
+          retiredRequest(r, page)
         ) {
           cancellations.push({
             path: p,
-            reason: 'script from a document replaced by an explicit later navigation',
+            reason: 'request initiated before a later explicit document navigation',
+            requestStart: r.timing().startTime,
+            navigationStart: visits.get(page) ?? 0,
           })
           return
         }
@@ -120,7 +126,12 @@ async function signIn(page: Page, project: string, persona: string) {
       .getByRole('button', { name: /sign out|log out/i })
       .or(page.getByRole('link', { name: /sign out|log out/i })),
   ).toBeVisible({ timeout: 30000 })
+  await homeReady(page)
   return a
+}
+async function homeReady(page: Page) {
+  await expect(page).toHaveURL(new URL('/', process.env.QA_URL).href)
+  await expect(page.getByRole('heading', { name: 'cadet2', exact: true })).toBeVisible()
 }
 
 test('J190-03 Client mistypes page and API URLs; browser cache and history stay private', async ({
@@ -169,12 +180,15 @@ test('J190-03 Client mistypes page and API URLs; browser cache and history stay 
   await expect(page.getByText(/page not found/i).first(), oracle.page).toBeVisible()
   await page.screenshot({ path: info.outputPath('styled-client-page-error.png') })
   await visit(page, '/')
+  await homeReady(page)
   const back = await page.goBack()
+  await expect(page.getByRole('heading', { name: '404', exact: true })).toBeVisible()
   const historyBackUrl = page.url()
   await page.screenshot({ path: info.outputPath('history-back.png') })
   if (back && back.status() >= 400)
     expect.soft(back.headers()['cache-control'], oracle.history).toBe('private, no-store')
   const forward = await page.goForward()
+  await homeReady(page)
   const historyForwardUrl = page.url()
   if (forward && forward.status() >= 400)
     expect.soft(forward.headers()['cache-control'], oracle.history).toBe('private, no-store')
