@@ -391,6 +391,8 @@ describe('dependency command and allowance contracts', () => {
     ['MIT OR @ISC', false],
     ['MIT OR ISC trailing', false],
     ['()', false],
+    ['MIT OR ISC wItH Classpath-exception-2.0', true],
+    ['(MIT OR ISC MIT', false],
     [Array.from({ length: 128 }, () => 'MIT').join(' OR '), true],
     [Array.from({ length: 129 }, () => 'MIT').join(' OR '), false],
   ])('evaluates SPDX %s as permitted=%s', async (license, permitted) => {
