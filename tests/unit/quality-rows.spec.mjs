@@ -612,7 +612,7 @@ describe('dependency command and allowance contracts', () => {
     const execute = run.getMockImplementation()
     run.mockImplementation((command, args) =>
       args.includes('licenses')
-        ? { ...failure, stdout: licenseReport('MIT') }
+        ? { ...execute(command, args), ...failure }
         : execute(command, args),
     )
     await expect(row('dependencies')).rejects.toThrow()

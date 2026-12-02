@@ -94,7 +94,8 @@
   "pnpm": {
     "overrides": {
       "@prisma/config>effect": "3.22.5",
-      "convex@1.32.0>ws": "8.23.0"
+      "convex@1.32.0>ws": "8.23.0",
+      "@mapbox/node-pre-gyp@2.0.3>tar": "8.0.2"
     }
   }
 }
