@@ -12,12 +12,17 @@ def run(label,args):
  (runtime/'stages.json').write_text(json.dumps(results,indent=2))
  return result.returncode
 if phase=='candidate':
- run('format',['pnpm','exec','prettier','--write','qa/acceptance/160'])
+
  run('warmup',['node','qa/acceptance/160/inspect.mjs'])
  run('keyboard-5',['pnpm','exec','playwright','test','-c','qa/acceptance/160/playwright.config.ts','--grep','J160-05','--repeat-each','5'])
  run('zoom-reflow',['pnpm','exec','playwright','test','-c','qa/acceptance/160/playwright.config.ts','--grep','J160-10|J160-11'])
+if phase=='candidate':
+ (runtime/'stop').write_text('Dev journeys completed')
+ raise SystemExit(1 if any(r['exit'] for r in results) else 0)
 if run('accounts',['node','qa/acceptance/160/accounts.mjs']): raise SystemExit('Account setup failed')
 if run('grants',['node','qa/acceptance/160/grant.mjs',str(runtime/'accounts.json'),str(checkout),str(runtime/'local.env')]):raise SystemExit('Grant setup failed')
 if run('seed',['node','qa/acceptance/160/seed-audit.mjs',str(checkout),str(runtime)]):raise SystemExit('Audit setup failed')
 run('audit',['pnpm','exec','playwright','test','-c','qa/acceptance/160/playwright.config.ts','--grep','J160-12'])
 (runtime/'stop').write_text('Focused browser phase completed')
+
+raise SystemExit(1 if any(r['exit'] for r in results) else 0)

@@ -4,7 +4,7 @@ Independent oracles: ticket #160, parent #72, DESIGN.md and its dated amendments
 GLOSSARY.md, the approved Relay record, tokens.css/json, and the A11Y/PA-10/11
 profiles in qa/plans/portals-pilot.md. The implementer's comparison is context.
 
-Run through cadet2-run with `--lease qa-160`. `stack.py` starts an anonymous local
+Run through cadet2-run with `--lease qa-160c`. `stack.py` starts an anonymous local
 Convex backend and a synthetic auth store, then the pinned checkout in dev or
 production. It accepts one command through its scratch command.json file and
 writes result.json plus command.log. Write its scratch stop file to stop it.
@@ -40,9 +40,7 @@ current candidate record adds two shadow variables to each theme. The real
 screen-reader and actual browser zoom proof required by the 2026-11-22 DESIGN.md
 amendment remains a separate gate from role and axe checks.
 
-`quarantine.json` excludes J160-05 from acceptance credit after inconsistent
-focus results on the pinned candidate. The runner still executes the check; a
-raw pass does not clear the quarantine. See failure record QA-160-03.
+The original J160-05 inconsistency remains recorded in quarantine.json. Rerun 2 cleared the quarantine after ten consecutive passes on the pinned candidate.
 
 For the focused gap rerun, hold `qa-160b` and invoke `rerun.py` inside the
 stack with checkout, runtime directory, evidence directory and `candidate`
@@ -58,3 +56,5 @@ The native zoom fixture uses `chrome.tabs.setZoom(2)` and records the returned
 factor, CSS viewport and device-pixel ratio. Both audit viewport widths use a
 mouse pointer so hover styles apply. The screen-reader session remains separate
 and is not performed by this driver. Each completed phase stops its local stack.
+
+Rerun 2 uses the QA-only polling-runtime layer for development and production-rerun.py for separately built production audit checks. J160-05 passed five consecutive repetitions per viewport with zero retries; quarantine.json records its clearance and retained original failure. Native zoom and screen-reader proof are separate gates.

@@ -226,7 +226,6 @@ test('J160-11 specimen supports actual 200 percent browser zoom', async ({}, inf
   })
   const errors: string[] = []
   try {
-    await context.tracing.start({ screenshots: true, snapshots: true })
     const page = await context.newPage()
     page.on('pageerror', (error) => errors.push(error.message))
     page.on('console', (message) => {
@@ -274,7 +273,6 @@ test('J160-11 specimen supports actual 200 percent browser zoom', async ({}, inf
       body: JSON.stringify(errors),
       contentType: 'application/json',
     })
-    await context.tracing.stop({ path: info.outputPath('zoom-trace.zip') })
     await context.close()
     await fs.rm(profile, { recursive: true, force: true })
   }
