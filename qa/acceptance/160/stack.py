@@ -33,8 +33,10 @@ try:
  db=out/'db' if mode=='dev' else out/'.data/db/pglite-dev'
  os.environ['NUXT_HUB_DB_DATA_DIR']=str(db)
  os.environ['QA_DB_DIR']=str(db)
+ if (out/'seed-audit').exists(): os.environ['QA_AUDIT_FIXTURE']='1'
  run(['node',str(pathlib.Path(__file__).with_name('init-db.mjs')),str(root)])
  if mode=='dev':
+  os.environ.update(CHOKIDAR_USEPOLLING='true',CHOKIDAR_INTERVAL='10000',CHOKIDAR_BINARY_INTERVAL='10000')
   command=['pnpm','dev','--host','127.0.0.1','--port','3000']
   if os.environ.get('QA_BASE_RUNTIME_LAYER'):command.extend(['--extends',os.environ['QA_BASE_RUNTIME_LAYER']])
   spawn(command)

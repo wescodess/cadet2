@@ -43,3 +43,18 @@ amendment remains a separate gate from role and axe checks.
 `quarantine.json` excludes J160-05 from acceptance credit after inconsistent
 focus results on the pinned candidate. The runner still executes the check; a
 raw pass does not clear the quarantine. See failure record QA-160-03.
+
+For the focused gap rerun, hold `qa-160b` and invoke `rerun.py` inside the
+stack with checkout, runtime directory, evidence directory and `candidate`
+or `base`. The candidate phase warms the route and runs J160-05 five times
+per viewport, then checks native Chromium zoom, 320 px reflow and audit hover
+contrast. The base phase runs audit hover only; its absent specimen is already
+recorded in the original report. `seed-audit` in the runtime directory enables
+the isolated SQL history fixture before startup; the source history uses the
+same operator import/backfill seams as ticket 74. Reviewed grants bind the
+actual JWT subject and issuer and retain past review time and operator evidence.
+
+The native zoom fixture uses `chrome.tabs.setZoom(2)` and records the returned
+factor, CSS viewport and device-pixel ratio. Both audit viewport widths use a
+mouse pointer so hover styles apply. The screen-reader session remains separate
+and is not performed by this driver. Each completed phase stops its local stack.

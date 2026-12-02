@@ -2,6 +2,10 @@ import fs from 'node:fs/promises'
 import { spawnSync } from 'node:child_process'
 const accounts = JSON.parse(await fs.readFile(process.argv[2], 'utf8'))
 const admins = Object.values(accounts).map((g) => g.admin)
+for (const a of admins) {
+  const jwt = JSON.parse(Buffer.from(a.token.split('.')[1], 'base64url'))
+  if (jwt.sub !== a.userId) throw Error('Session/JWT setup mismatch')
+}
 const grants = process.argv[2] + '.grants.json'
 await fs.writeFile(
   grants,
@@ -11,6 +15,11 @@ await fs.writeFile(
       email: a.email,
       createdAt: Date.now(),
       grantedByUserId: 'qa160-local-operator',
+      subjectBinding: {
+        issuer: JSON.parse(Buffer.from(a.token.split('.')[1], 'base64url')).iss,
+        reviewedAt: Date.now() - 1000,
+        operatorEvidence: 'qa160-synthetic-operator-review',
+      },
     })),
   ),
   { mode: 0o600 },

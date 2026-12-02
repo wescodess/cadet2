@@ -6,5 +6,7 @@
   "candidate": "0d4bf3d9056df8512a28facea801b3e656f25119",
   "failureRecord": "QA-160-03",
   "report": "/Users/wesleyukadike/.orchestrate/scratch/cadet2-qa-171-accept-160/accept-160.md",
-  "suspectedCause": "Dev-page navigation during keyboard focus assertion; reload trigger unestablished"
+  "suspectedCause": "Dev-page navigation during keyboard focus assertion; reload trigger unestablished",
+  "rerunReport": "/Users/wesleyukadike/.orchestrate/scratch/cadet2-qa-171-accept-160b/accept-160b.md",
+  "rerunStatus": "unrun: environment readiness and admission blocked; quarantine remains"
 }

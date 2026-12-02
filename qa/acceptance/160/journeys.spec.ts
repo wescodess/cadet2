@@ -1,3 +1,4 @@
+import { stableSpecimen } from './stable'
 import { test as base, expect } from '@playwright/test'
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -229,9 +230,11 @@ test('J160-04 built Client-facing entry loads only self-hosted fonts', async ({ 
 })
 
 test('J160-05 keyboard, status roles, glyphs and axe', async ({ page }, info) => {
+  page.setDefaultNavigationTimeout(180000)
   test.skip(process.env.QA_MODE === 'production', 'Development specimen only')
   expect((await page.goto('/dev/relay'))?.status(), oracle.specimen).toBe(200)
   await expect(page.getByRole('heading', { level: 1 }), oracle.specimen).toContainText(/Relay/i)
+  await stableSpecimen(page, info)
   for (const state of states) {
     const labels = page.getByText(new RegExp('^' + state.word.replace('{n}', '[0-9]+') + '$'))
     expect

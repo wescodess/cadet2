@@ -14,6 +14,28 @@ try {
   const plan = await pushSchema(schema, drizzle(client))
   if (plan.hasDataLoss) throw Error('Refuse destructive initialization')
   await plan.apply()
+  if (process.env.QA_AUDIT_FIXTURE === '1') {
+    for (const migration of ['0006_governance_audit_log.sql', '0007_bounded_governance_audit.sql'])
+      await client.exec(
+        await fs.readFile(path.join(root, 'server/db/migrations/postgresql', migration), 'utf8'),
+      )
+    for (let i = 0; i < 120; i++)
+      await client.query(
+        'INSERT INTO governance_audit_log (event_id, actor_id, actor_email, actor_role, action_type, entity_type, entity_id, entity_label, timestamp_ms, change_summary) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT DO NOTHING',
+        [
+          'qa160-' + i,
+          'qa160-local-operator',
+          'qa160@example.invalid',
+          'admin',
+          'PATHWAY_UPDATED',
+          'PATHWAY',
+          'synthetic-' + i,
+          'Synthetic pathway ' + i,
+          Date.now() - i * 1000,
+          'Synthetic operator fixture',
+        ],
+      )
+  }
   // Auth schema is generated; these historical domain tables live in SQL migrations.
   for (const [table, name] of [
     ['intake_draft', '0001_guided_intake_draft.sql'],

@@ -4,7 +4,7 @@ const evidence = process.env.QA_EVIDENCE
 if (!evidence || !process.env.QA_URL) throw new Error('Set QA_EVIDENCE and QA_URL')
 export default defineConfig({
   testDir: '.',
-  testMatch: /journeys\.spec\.ts/,
+  testMatch: /(?:journeys|rerun)\.spec\.ts/,
   fullyParallel: false,
   workers: 1,
   retries: 0,
