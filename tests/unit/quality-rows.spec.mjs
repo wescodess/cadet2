@@ -342,6 +342,67 @@ const licenseReport = (license) =>
 
 describe('dependency command and allowance contracts', () => {
   it.each([
+    ['MIT', true],
+    ['GPL-2.0', false],
+    ['BSD-3-Clause OR GPL-2.0', true],
+    ['(BSD-3-Clause OR GPL-2.0)', true],
+    ['GPL-2.0 OR BSD-3-Clause', true],
+    ['GPL-2.0 OR GPL-3.0', false],
+    ['MIT AND Apache-2.0', true],
+    ['MIT AND GPL-2.0', false],
+    ['(MIT OR GPL-2.0) AND (ISC OR GPL-3.0)', true],
+    ['MIT OR (GPL-2.0 AND GPL-3.0)', true],
+    ['(MIT OR GPL-2.0) AND GPL-3.0', false],
+    ['MIT OR GPL-2.0 AND GPL-3.0', true],
+    ['(MIT AND Apache-2.0)', true],
+    ['MIT WITH Classpath-exception-2.0', false],
+    ['Apache-2.0 WITH LLVM-exception', false],
+    ['MIT OR (Apache-2.0 WITH LLVM-exception)', true],
+    ['MIT AND (Apache-2.0 WITH LLVM-exception)', false],
+    ['MIT OR Not-A-License', false],
+    ['MIT OR LicenseRef-private', false],
+    ['MIT OR (ISC WITH imaginary-exception)', false],
+    ['MIT OR', false],
+    ['MIT AND', false],
+    ['MIT garbage', false],
+    ['(MIT OR ISC', false],
+    ['MIT) OR ISC', false],
+    ['MIT || ISC', false],
+    ['MIT OR (ISC AND)', false],
+    ['garbage', false],
+    ['mit', false],
+    ['MIT or GPL-2.0', true],
+    ['MIT aNd ISC', true],
+    ['GPL-2.0 aNd MIT oR ISC', true],
+    ['GPL-2.0 AND (MIT OR ISC)', false],
+    ['GPL-2.0-only OR MIT', true],
+    ['GPL-2.0-or-later AND MIT', false],
+    ['GPL-2.0+ OR MIT', true],
+    ['MIT+', false],
+    ['MIT wItH Classpath-exception-2.0', false],
+    ['MIT WITH Classpath-exception-2.0 OR ISC', true],
+    ['MIT OR ISC WITH LLVM-exception', true],
+    ['MIT AND ISC WITH LLVM-exception', false],
+    ['(MIT OR ISC) WITH LLVM-exception', false],
+    ['MIT WITH', false],
+    ['WITH LLVM-exception', false],
+    ['MIT WITH LLVM-exception WITH LLVM-exception', false],
+    ['MIT/ISC', false],
+    ['MIT OR @ISC', false],
+    ['MIT OR ISC trailing', false],
+    ['()', false],
+  ])('evaluates SPDX %s as permitted=%s', async (license, permitted) => {
+    allow()
+    dependencyOutput({
+      audit: cleanAudit(),
+      licenses: licenseReport(license),
+      install: fixture('frozen-install').valid,
+    })
+    const result = row('dependencies')
+    if (permitted) await expect(result).resolves.toBeUndefined()
+    else await expect(result).rejects.toThrow(/licenses: new unallowlisted findings/)
+  })
+  it.each([
     'MIT',
     'ISC',
     'Apache-2.0',
@@ -383,6 +444,33 @@ describe('dependency command and allowance contracts', () => {
       audit: ['minimatch@1.0.0', '@esbuild/linux-x64@0.25.0', 'synthetic-importer@0.0.0'],
     })
     expect(existsSync(run.mock.calls[2][1][1])).toBe(false)
+  })
+  it.each(['', '   '])('rejects empty licence input %j at the report boundary', async (license) => {
+    allow()
+    dependencyOutput({
+      audit: cleanAudit(),
+      licenses: licenseReport(license),
+      install: fixture('frozen-install').valid,
+    })
+    await expect(row('dependencies')).rejects.toThrow(/Invalid pnpm licenses report/)
+  })
+  it('keeps an exact package exception for an unapproved WITH expression', async () => {
+    const license = 'MIT WITH Classpath-exception-2.0'
+    allow({
+      licenses: {
+        [`minimatch@1.0.0|${license}`]: {
+          reason: 'fixture',
+          expires: '2027-01-16',
+          paths: [license],
+        },
+      },
+    })
+    dependencyOutput({
+      audit: cleanAudit(),
+      licenses: licenseReport(license),
+      install: fixture('frozen-install').valid,
+    })
+    await expect(row('dependencies')).resolves.toBeUndefined()
   })
   it.each(['audit', 'licenses'])(
     'rejects the %s report with the other population',

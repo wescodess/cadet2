@@ -117,16 +117,6 @@
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
     },
-    "GHSA-2328-f5f3-gj25|node-forge@1.3.3": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
     "GHSA-23c5-xmqv-rm74|minimatch@10.2.2": {
       "paths": [
         ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > @vercel/nft@1.3.1 > glob@13.0.6 > minimatch@10.2.2",
@@ -916,26 +906,6 @@
       "paths": [
         ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > @rollup/plugin-terser@0.4.4 > serialize-javascript@6.0.2",
         ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > @rollup/plugin-terser@0.4.4 > serialize-javascript@6.0.2"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
-    "GHSA-5m6q-g25r-mvwx|node-forge@1.3.3": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
-    "GHSA-5x38-2vff-x55p|node-forge@1.3.3": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3"
       ],
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
@@ -2296,16 +2266,6 @@
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
     },
-    "GHSA-6qrw-m8cv-hcxf|node-forge@1.3.3": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
     "GHSA-737v-mqg7-c878|defu@6.1.4": {
       "paths": [
         ". > @convex-dev/better-auth@0.10.11 > @better-auth/passkey@1.4.9 > better-auth@1.4.9 > @prisma/client@5.22.0 > prisma@7.4.1 > @prisma/config@7.4.1 > c12@3.1.0 > defu@6.1.4",
@@ -2860,16 +2820,6 @@
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
     },
-    "GHSA-7wch-p9px-956x|node-forge@1.3.3": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
     "GHSA-8238-w5pm-2374|adm-zip@0.5.16": {
       "paths": [". > @seontechnologies/playwright-utils@3.14.0 > adm-zip@0.5.16"],
       "expires": "2027-01-16",
@@ -2889,16 +2839,6 @@
         ". > @convex-dev/better-auth@0.10.11 > better-auth@1.4.9",
         ". > @onmax/nuxt-better-auth@0.0.2-alpha.29 > better-auth@1.4.9",
         ". > better-auth@1.4.9"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
-    "GHSA-86w9-cpqp-85rv|node-forge@1.3.3": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3"
       ],
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
@@ -3057,16 +2997,6 @@
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
     },
-    "GHSA-8hrf-8g6f-7xwp|node-forge@1.3.3": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
     "GHSA-8x88-c5mf-7j5w|tar@7.5.9": {
       "paths": [
         ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > @vercel/nft@1.3.1 > @mapbox/node-pre-gyp@2.0.3 > tar@7.5.9",
@@ -3091,26 +3021,6 @@
         ". > @convex-dev/better-auth@0.10.11 > better-auth@1.4.9",
         ". > @onmax/nuxt-better-auth@0.0.2-alpha.29 > better-auth@1.4.9",
         ". > better-auth@1.4.9"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
-    "GHSA-96hv-2xvq-fx4p|ws@8.18.0": {
-      "paths": [
-        ". > @convex-dev/better-auth@0.10.11 > convex-helpers@0.1.113 > convex@1.32.0 > ws@8.18.0",
-        ". > @convex-dev/better-auth@0.10.11 > convex@1.32.0 > ws@8.18.0",
-        ". > @convex-vue/core@0.0.4 > convex@1.32.0 > ws@8.18.0",
-        ". > convex@1.32.0 > ws@8.18.0",
-        ". > nuxt-convex@0.0.6 > @convex-vue/core@0.0.4 > convex@1.32.0 > ws@8.18.0",
-        ". > nuxt-convex@0.0.6 > convex@1.32.0 > ws@8.18.0"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
-    "GHSA-96hv-2xvq-fx4p|ws@8.19.0": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/devtools@3.2.1 > ws@8.19.0",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/devtools@3.2.1 > ws@8.19.0"
       ],
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
@@ -6437,16 +6347,6 @@
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
     },
-    "GHSA-hqq3-7jhf-c5jx|node-forge@1.3.3": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
     "GHSA-hxcr-hm88-mpq6|nuxt@4.3.1": {
       "paths": [
         ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nuxt@4.3.1",
@@ -6522,16 +6422,6 @@
         ". > @onmax/nuxt-better-auth@0.0.2-alpha.29 > @nuxt/ui@4.4.0 > @tiptap/vue-3@3.20.0 > @tiptap/core@3.20.0",
         ". > @onmax/nuxt-better-auth@0.0.2-alpha.29 > @nuxt/ui@4.4.0 > @tiptap/vue-3@3.20.0 > @tiptap/extension-bubble-menu@3.20.0 > @tiptap/core@3.20.0",
         ". > @onmax/nuxt-better-auth@0.0.2-alpha.29 > @nuxt/ui@4.4.0 > @tiptap/vue-3@3.20.0 > @tiptap/extension-floating-menu@3.20.0 > @tiptap/core@3.20.0"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
-    "GHSA-jc66-7q78-782g|node-forge@1.3.3": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3"
       ],
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
@@ -6748,16 +6638,6 @@
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
     },
-    "GHSA-ppp5-5v6c-4jwp|node-forge@1.3.3": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
     "GHSA-pv5w-4p9q-p3v2|kysely@0.28.11": {
       "paths": [
         ". > @better-auth/core@1.4.9 > kysely@0.28.11",
@@ -6918,16 +6798,6 @@
         ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > unstorage@1.17.4 > db0@0.3.4 > drizzle-orm@0.45.1 > @prisma/client@5.22.0 > prisma@7.4.1 > @prisma/dev@0.20.0 > hono@4.11.4",
         ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > unstorage@1.17.4 > db0@0.3.4 > drizzle-orm@0.45.1 > prisma@7.4.1 > @prisma/dev@0.20.0 > @hono/node-server@1.19.9 > hono@4.11.4",
         ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > unstorage@1.17.4 > db0@0.3.4 > drizzle-orm@0.45.1 > prisma@7.4.1 > @prisma/dev@0.20.0 > hono@4.11.4"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
-    "GHSA-q67f-28xg-22rw|node-forge@1.3.3": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3"
       ],
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
@@ -7651,16 +7521,6 @@
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
     },
-    "GHSA-rhr8-3pm8-cq29|node-forge@1.3.3": {
-      "paths": [
-        ". > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/cli@3.33.1 > listhen@1.9.0 > node-forge@1.3.3",
-        ". > vue-sonner@2.0.9 > nuxt@4.3.1 > @nuxt/nitro-server@4.3.1 > nitropack@2.13.1 > listhen@1.9.0 > node-forge@1.3.3"
-      ],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
     "GHSA-v245-v573-v5vm|linkify-it@5.0.0": {
       "paths": [
         ". > @onmax/nuxt-better-auth@0.0.2-alpha.29 > @nuxt/ui@4.4.0 > @tiptap/core@3.20.0 > @tiptap/pm@3.20.0 > prosemirror-markdown@1.13.4 > markdown-it@14.1.1 > linkify-it@5.0.0",
@@ -8255,16 +8115,6 @@
     }
   },
   "licenses": {
-    "@cloudflare/kv-asset-handler@0.4.2|MIT OR Apache-2.0": {
-      "paths": ["MIT OR Apache-2.0"],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
-    "@cloudflare/workers-types@4.20260228.0|MIT OR Apache-2.0": {
-      "paths": ["MIT OR Apache-2.0"],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
     "@csstools/color-helpers@6.0.2|MIT-0": {
       "paths": ["MIT-0"],
       "expires": "2027-01-16",
@@ -8310,11 +8160,6 @@
       "expires": "2027-01-16",
       "reason": "Required cognitive-complexity tooling under #23; development-only LGPL-3.0-only license exception, review under #22."
     },
-    "jszip@3.10.1|(MIT OR GPL-3.0-or-later)": {
-      "paths": ["(MIT OR GPL-3.0-or-later)"],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
     "lightningcss-darwin-arm64@1.31.1|MPL-2.0": {
       "paths": ["MPL-2.0"],
       "expires": "2027-01-16",
@@ -8325,18 +8170,8 @@
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
     },
-    "node-forge@1.3.3|(BSD-3-Clause OR GPL-2.0)": {
-      "paths": ["(BSD-3-Clause OR GPL-2.0)"],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
     "postcss-values-parser@6.0.2|MPL-2.0": {
       "paths": ["MPL-2.0"],
-      "expires": "2027-01-16",
-      "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
-    },
-    "rc@1.2.8|(BSD-2-Clause OR MIT OR Apache-2.0)": {
-      "paths": ["(BSD-2-Clause OR MIT OR Apache-2.0)"],
       "expires": "2027-01-16",
       "reason": "Existing dependency debt at adoption; ratchet under #23, remediation under #22. No new package/version/path allowance."
     },
