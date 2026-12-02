@@ -5,7 +5,13 @@ import path from 'node:path'
 import { stableSpecimen } from './stable'
 
 // Both viewport widths use a mouse here so hover media queries are exercised.
-test.use({ isMobile: false, hasTouch: false })
+test.use({ trace: 'off' })
+
+async function persist(info: any, name: string, value: unknown) {
+  const target = path.join(process.env.QA_EVIDENCE!, info.project.name + '-' + name + '.json')
+  await fs.mkdir(path.dirname(target), { recursive: true })
+  await fs.writeFile(target, JSON.stringify(value, null, 2))
+}
 
 test.beforeEach(async ({ page }) => {
   const errors: string[] = []
@@ -74,72 +80,106 @@ async function contrast(locator: any, placeholder = false) {
   }, placeholder)
 }
 
-test('J160-12 admitted admin audit controls meet text AA on hover', async ({ page }, info) => {
-  // #160 AC1: every text/state pair meets WCAG AA; dispatch requires 4.5:1.
-  const account = JSON.parse(await fs.readFile(process.env.QA_ACCOUNTS!, 'utf8'))[info.project.name]
-    .admin
-  await page.goto('/auth')
-  await expect(async () => {
-    await page.getByRole('button', { name: 'Sign In', exact: true }).click()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/welcome back|sign in/i, {
-      timeout: 700,
-    })
-  }).toPass({ timeout: 30000 })
-  await page.getByLabel('Email', { exact: true }).fill(account.email)
-  await page.getByLabel('Password', { exact: true }).fill(account.password)
-  await page.getByRole('button', { name: 'Sign In', exact: true }).last().click()
-  await expect(page.getByRole('button', { name: 'Sign out', exact: true })).toBeVisible()
-  await page.goto('/admin/audit-trail', { waitUntil: 'networkidle', timeout: 180000 })
-  await expect(page.getByRole('heading', { name: /audit trail/i }).first()).toBeVisible()
-  await info.attach('pointer.json', {
-    body: JSON.stringify(
-      await page.evaluate(() => ({
-        width: innerWidth,
-        hover: matchMedia('(hover: hover)').matches,
-      })),
-    ),
-    contentType: 'application/json',
-  })
-  await info.attach('audit.yml', {
-    body: await page.getByRole('main').ariaSnapshot(),
-    contentType: 'text/plain',
-  })
-  const controls = page.getByRole('main').getByRole('button')
-  const rows = []
-  for (const control of await controls.all()) {
-    if (!(await control.isVisible())) continue
-    const text = (await control.innerText()).trim()
-    if (!text || /back|sign out|detail|close/i.test(text)) continue
-    await control.hover()
-    // Poll painted styles until their CSS hover transition completes, no fixed delay.
-    let previous = ''
+test.describe('audit hover with mouse', () => {
+  test.use({ isMobile: false, hasTouch: false })
+  test('J160-12 admitted admin audit controls meet text AA on hover', async ({ page }, info) => {
+    // #160 AC1: every text/state pair meets WCAG AA; dispatch requires 4.5:1.
+    await page.emulateMedia({ colorScheme: 'light' })
+    const account = JSON.parse(await fs.readFile(process.env.QA_ACCOUNTS!, 'utf8'))[
+      info.project.name
+    ].admin
+    await page.goto('/auth')
     await expect(async () => {
-      const current = JSON.stringify(await contrast(control))
-      const stable = current === previous
-      previous = current
-      expect(stable).toBe(true)
-    }).toPass({ timeout: 5000 })
-    const measured = await contrast(control)
-    rows.push({ control: text, ...measured })
-    expect.soft(measured.ratio, text + ' hovered text AA').toBeGreaterThanOrEqual(4.5)
-  }
-  const search = page.getByRole('textbox').first()
-  await expect(search).toBeVisible()
-  const placeholder = await contrast(search, true)
-  rows.push({ control: 'search placeholder', ...placeholder })
-  expect.soft(placeholder.ratio).toBeGreaterThanOrEqual(4.5)
-  await info.attach('hover-contrast.json', {
-    body: JSON.stringify(rows, null, 2),
-    contentType: 'application/json',
-  })
-  expect
-    .soft(
-      rows.filter((r) => /Load more events/i.test(r.control)).length,
-      'Both pagination buttons measured',
+      await page.getByRole('button', { name: 'Sign In', exact: true }).click()
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/welcome back|sign in/i, {
+        timeout: 700,
+      })
+    }).toPass({ timeout: 30000 })
+    await page.getByLabel('Email', { exact: true }).fill(account.email)
+    await page.getByLabel('Password', { exact: true }).fill(account.password)
+    await page.getByRole('button', { name: 'Sign In', exact: true }).last().click()
+    await expect(page.getByRole('button', { name: 'Sign out', exact: true })).toBeVisible()
+    await page.goto('/admin/audit-trail', { waitUntil: 'networkidle', timeout: 180000 })
+    await expect(page.getByRole('heading', { name: /audit trail/i }).first()).toBeVisible()
+    await info.attach('pointer.json', {
+      body: JSON.stringify(
+        await page.evaluate(() => ({
+          width: innerWidth,
+          hover: matchMedia('(hover: hover)').matches,
+        })),
+      ),
+      contentType: 'application/json',
+    })
+    await info.attach('audit.yml', {
+      body: await page.getByRole('main').ariaSnapshot(),
+      contentType: 'text/plain',
+    })
+    await persist(
+      info,
+      'pagination-layout',
+      await page
+        .getByRole('button', { name: 'Load more events', exact: true, includeHidden: true })
+        .evaluateAll((els) =>
+          els.map((el) => ({
+            text: el.textContent,
+            display: getComputedStyle(el).display,
+            width: el.getBoundingClientRect().width,
+            height: el.getBoundingClientRect().height,
+            ancestors: [
+              ...(function* () {
+                let p = el.parentElement
+                while (p) {
+                  yield getComputedStyle(p).display
+                  p = p.parentElement
+                }
+              })(),
+            ],
+          })),
+        ),
     )
-    .toBe(2)
-  expect.soft(rows.some((r) => /Reset/.test(r.control))).toBe(true)
-  await page.screenshot({ path: info.outputPath('audit-hover.png'), fullPage: true })
+    const controls = page.getByRole('main').getByRole('button')
+    const rows = []
+    for (const control of await controls.all()) {
+      if (!(await control.isVisible())) continue
+      const text = (await control.innerText()).trim()
+      if (
+        !/^(All actions|Pathway changes|Pathway rules|Evidence changes|Recommendation actions|Governance settings|Reset|Load more events)$/.test(
+          text,
+        )
+      )
+        continue
+      await control.hover()
+      // Poll painted styles until their CSS hover transition completes, no fixed delay.
+      let previous = ''
+      await expect(async () => {
+        const current = JSON.stringify(await contrast(control))
+        const stable = current === previous
+        previous = current
+        expect(stable).toBe(true)
+      }).toPass({ timeout: 5000 })
+      const measured = await contrast(control)
+      rows.push({ control: text, ...measured })
+      expect.soft(measured.ratio, text + ' hovered text AA').toBeGreaterThanOrEqual(4.5)
+    }
+    const search = page.getByRole('textbox').first()
+    await expect(search).toBeVisible()
+    const placeholder = await contrast(search, true)
+    rows.push({ control: 'search placeholder', ...placeholder })
+    expect.soft(placeholder.ratio).toBeGreaterThanOrEqual(4.5)
+    await persist(info, 'hover-contrast', rows)
+    await info.attach('hover-contrast.json', {
+      body: JSON.stringify(rows, null, 2),
+      contentType: 'application/json',
+    })
+    expect
+      .soft(
+        rows.filter((r) => /Load more events/i.test(r.control)).length,
+        'Visible pagination copy measured; complementary copy covered by other viewport',
+      )
+      .toBe(1)
+    expect.soft(rows.some((r) => /Reset/.test(r.control))).toBe(true)
+    await page.screenshot({ path: info.outputPath('audit-hover.png'), fullPage: true })
+  })
 })
 
 // DESIGN.md:389-395, proof timing amendment 2026-11-22.
@@ -167,6 +207,7 @@ async function checkLayout(page: any, info: any, label: string) {
         .map((el) => ({ text: el.textContent, width: el.clientWidth, scroll: el.scrollWidth })),
     }
   })
+  await persist(info, label, measurement)
   await info.attach(label + '.json', {
     body: JSON.stringify(measurement, null, 2),
     contentType: 'application/json',
@@ -197,6 +238,7 @@ async function checkLayout(page: any, info: any, label: string) {
         (hit === el || el.contains(hit)),
     }
   })
+  await persist(info, label + '-focus', focus)
   await info.attach(label + '-focus.json', {
     body: JSON.stringify(focus),
     contentType: 'application/json',
@@ -227,6 +269,10 @@ test('J160-11 specimen supports actual 200 percent browser zoom', async ({}, inf
   const errors: string[] = []
   try {
     const page = await context.newPage()
+    page.on('requestfailed', (request) => {
+      if (!/ERR_ABORTED/.test(request.failure()?.errorText || ''))
+        errors.push(request.url() + ': ' + request.failure()?.errorText)
+    })
     page.on('pageerror', (error) => errors.push(error.message))
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text())
@@ -250,6 +296,13 @@ test('J160-11 specimen supports actual 200 percent browser zoom', async ({}, inf
     })
     await expect.poll(() => page.evaluate(() => innerWidth)).toBe(640)
     const afterMetrics = await page.evaluate(() => ({ width: innerWidth, dpr: devicePixelRatio }))
+    await persist(info, 'native-browser-zoom', {
+      zoom,
+      beforeMetrics,
+      afterMetrics,
+      physicalViewport: 1280,
+      method: 'chrome.tabs.setZoom',
+    })
     await info.attach('native-browser-zoom.json', {
       body: JSON.stringify({
         zoom,

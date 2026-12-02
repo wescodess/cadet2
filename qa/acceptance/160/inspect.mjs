@@ -10,7 +10,7 @@ const context = await browser.newContext({
 await context.tracing.start({ screenshots: true, snapshots: true, sources: true })
 const page = await context.newPage()
 page.setDefaultNavigationTimeout(180000)
-await page.goto('http://127.0.0.1:3000/dev/relay')
+await page.goto('http://127.0.0.1:3100/dev/relay')
 await page.getByRole('heading').first().waitFor()
 await fs.writeFile(dir + '/snapshot.txt', await page.getByRole('main').ariaSnapshot())
 await page.screenshot({ path: dir + '/specimen.png', fullPage: true })

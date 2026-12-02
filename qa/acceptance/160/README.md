@@ -58,3 +58,13 @@ mouse pointer so hover styles apply. The screen-reader session remains separate
 and is not performed by this driver. Each completed phase stops its local stack.
 
 Rerun 2 uses the QA-only polling-runtime layer for development and production-rerun.py for separately built production audit checks. J160-05 passed five consecutive repetitions per viewport with zero retries; quarantine.json records its clearance and retained original failure. Native zoom and screen-reader proof are separate gates.
+
+Rerun 3 uses lease `qa-160d`, app port 3100 and Convex ports 3310/3311
+because the default ports were occupied. It runs J160-01 as the carry-forward
+smoke and J160-02 on both production artifacts. The audit pagination controls
+are responsive copies: desktop exposes the first and mobile exposes the second;
+measure each while visible. Diagnostic geometry records both copies per width.
+Audit and zoom/reflow disable runner tracing to avoid the prior archive lifecycle
+failure; screenshots and videos remain enabled. Contrast, geometry, browser zoom
+and focus metrics are written directly to the evidence directory before cleanup.
+The real screen-reader session remains pending and is not run by this suite.

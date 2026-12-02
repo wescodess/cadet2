@@ -13,7 +13,7 @@ try {
         email: `qa160-${persona}-${crypto.randomUUID()}@example.invalid`,
         password: crypto.randomBytes(18).toString('base64url'),
       }
-      await page.goto('http://127.0.0.1:3000/auth')
+      await page.goto('http://127.0.0.1:3100/auth')
       await expect(async () => {
         await page.getByRole('button', { name: 'Sign In', exact: true }).click()
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(/welcome back|sign in/i, {
@@ -30,10 +30,10 @@ try {
       const signup = await response
       if (signup.status() !== 200) throw Error('signup status ' + signup.status())
       const principal = await (
-        await context.request.get('http://127.0.0.1:3000/api/auth/get-session')
+        await context.request.get('http://127.0.0.1:3100/api/auth/get-session')
       ).json()
       const jwt = await (
-        await context.request.get('http://127.0.0.1:3000/api/auth/convex/token')
+        await context.request.get('http://127.0.0.1:3100/api/auth/convex/token')
       ).json()
       result[group][persona] = { ...account, userId: principal.user.id, token: jwt.token }
       await fs.writeFile(process.env.QA_ACCOUNTS, JSON.stringify(result), { mode: 0o600 })

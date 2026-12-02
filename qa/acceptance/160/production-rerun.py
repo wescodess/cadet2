@@ -11,4 +11,6 @@ build=subprocess.run(['pnpm','build'],cwd=checkout,env=env)
 (runtime/'build-result.json').write_text(json.dumps({'exit':build.returncode}))
 if build.returncode: raise SystemExit(build.returncode)
 (runtime/'command.json').write_text(json.dumps({'cwd':str(q),'args':['python3',str(q/'qa/acceptance/160/rerun.py'),str(checkout),str(runtime),str(evidence),'production']}))
-raise SystemExit(subprocess.run(['python3',str(q/'qa/acceptance/160/stack.py'),str(checkout),str(runtime),'production'],env=env).returncode)
+result=subprocess.run(['python3',str(q/'qa/acceptance/160/stack.py'),str(checkout),str(runtime),'production'],env=env)
+child=json.loads((runtime/'result.json').read_text()) if (runtime/'result.json').exists() else {'exit':1}
+raise SystemExit(result.returncode or child['exit'])
