@@ -40,10 +40,81 @@ function auditFindings(audit) {
   return findings
 }
 
+// Extend recognition deliberately against SPDX; recognising an identifier never permits it.
+const recognisedIdentifiers = {
+  licenses: new Set([
+    ...[...permittedLicenses].filter((license) => !license.includes(' ')),
+    'Zlib',
+    'MIT-0',
+    'CC-BY-4.0',
+    'EPL-2.0',
+    'MPL-2.0',
+    'LGPL-3.0-only',
+    'GPL-2.0',
+    'GPL-2.0-only',
+    'GPL-2.0-or-later',
+    'GPL-3.0',
+    'GPL-3.0-only',
+    'GPL-3.0-or-later',
+  ]),
+  exceptions: new Set(['Classpath-exception-2.0', 'LLVM-exception']),
+}
+
+function permittedLicense(expression) {
+  const tokens = expression.match(/[A-Za-z0-9][A-Za-z0-9.+-]*|[()]/g) ?? []
+  if (tokens.length > 256 || tokens.join('') !== expression.replace(/\s/g, '')) return false
+  let index = 0
+  const operator = () => tokens[index]?.toUpperCase()
+
+  function primary() {
+    const token = tokens[index++]
+    if (token === '(') {
+      const value = disjunction()
+      if (tokens[index++] !== ')') throw new Error('Unclosed licence group')
+      return value
+    }
+    if (!recognisedIdentifiers.licenses.has(token?.replace(/\+$/, '')))
+      throw new Error('Unknown licence identifier')
+    if (operator() !== 'WITH') return permittedLicenses.has(token)
+    index++
+    const exception = tokens[index++]
+    if (!recognisedIdentifiers.exceptions.has(exception))
+      throw new Error('Unknown licence exception')
+    return permittedLicenses.has(`${token} WITH ${exception}`)
+  }
+
+  function conjunction() {
+    let value = primary()
+    while (operator() === 'AND') {
+      index++
+      const right = primary()
+      value = value && right
+    }
+    return value
+  }
+
+  function disjunction() {
+    let value = conjunction()
+    while (operator() === 'OR') {
+      index++
+      const right = conjunction()
+      value = value || right
+    }
+    return value
+  }
+
+  try {
+    const value = disjunction()
+    return index === tokens.length && (permittedLicenses.has(expression) || value)
+  } catch {
+    return false
+  }
+}
+
 function licenseFindings(report) {
   const findings = {}
   for (const [license, packages] of Object.entries(report)) {
-    if (permittedLicenses.has(license)) continue
+    if (permittedLicense(license)) continue
     for (const pkg of packages) {
       for (const version of pkg.versions) findings[`${pkg.name}@${version}|${license}`] = [license]
     }
