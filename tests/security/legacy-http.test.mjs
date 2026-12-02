@@ -78,7 +78,12 @@ for (const role of ['own-client', 'admin']) {
           attempt++
         )
           await new Promise((resolve) => setTimeout(resolve, 100))
-        assert.match(stack.app.output().slice(logged), failureLog)
+        const logBlock = stack.app.output().slice(logged)
+        assert.match(logBlock, failureLog)
+        const record = logBlock.slice(logBlock.search(failureLog))
+        assert.match(record, /\bfailure:\s/, 'the log records the handler failure')
+        assert.match(record, /\berror:\s/, 'the log records the original error')
+        assert.match(record, /Invalid URL/, 'the log carries the failure detail')
         assert.equal(response.status, 500)
         assert.equal(response.headers['cache-control'], 'private, no-store')
         assert.equal(response.headers['content-type']?.split(';')[0], 'application/json')
