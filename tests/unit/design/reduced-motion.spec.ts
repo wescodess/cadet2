@@ -1,15 +1,9 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
-
 import { chromium } from '@playwright/test'
 import type { Browser } from '@playwright/test'
-import { compile } from 'tailwindcss'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-import { repoPath } from './css-source'
-
-const entry = repoPath('app/assets/css/tailwind.css')
+import { compileAppCss } from './compiled-css'
 
 const sheet =
   'data-[state=open]:animate-in data-[state=closed]:animate-out transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500 data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right'
@@ -20,24 +14,8 @@ const dialog =
 const overlay =
   'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0'
 
-function packageStylesheet(id: string) {
-  const root = repoPath(`node_modules/${id}`)
-  const manifest = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')) as {
-    style?: string
-    exports?: { '.'?: { style?: string } }
-  }
-  return resolve(root, manifest.exports?.['.']?.style ?? manifest.style ?? 'index.css')
-}
-
-async function compiledCss() {
-  const compiler = await compile(readFileSync(entry, 'utf8'), {
-    base: dirname(entry),
-    loadStylesheet: (id: string, base: string) => {
-      const path = id.startsWith('.') ? resolve(base, id) : packageStylesheet(id)
-      return Promise.resolve({ path, base: dirname(path), content: readFileSync(path, 'utf8') })
-    },
-  })
-  return compiler.build([sheet, menu, dialog, overlay, 'animate-spin'].join(' ').split(' '))
+function compiledCss() {
+  return compileAppCss([sheet, menu, dialog, overlay, 'animate-spin'].join(' ').split(' '))
 }
 
 function seconds(duration: string) {
