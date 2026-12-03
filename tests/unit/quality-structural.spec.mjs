@@ -590,6 +590,65 @@ it('accounts for the declared QA executable without admitting adjacent unused he
   )
 })
 
+function acceptanceFixture(config, specs = ['journeys', 'rerun']) {
+  return fixture({
+    'package.json':
+      '{"name":"fixture","type":"module","dependencies":{"@playwright/test":"1.58.2"}}',
+    'index.ts': 'console.log(1)',
+    'qa/acceptance/160/playwright.config.ts': config,
+    'qa/acceptance/160/artifact.mjs': 'console.log(2)',
+    'qa/acceptance/support/playwright-config.ts': readFileSync(
+      'qa/acceptance/support/playwright-config.ts',
+      'utf8',
+    ),
+    ...Object.fromEntries(
+      specs.map((name) => [`qa/acceptance/160/${name}.spec.ts`, 'console.log(3)']),
+    ),
+  })
+}
+
+const sharedAcceptanceConfig = "import { acceptanceConfig } from '../support/playwright-config'"
+const twoAcceptanceSpecs = '/(?:journeys|rerun)\\.spec\\.ts/'
+
+it.each([
+  ['shared defaults', `${sharedAcceptanceConfig}; export default acceptanceConfig()`],
+  [
+    'shared options',
+    `${sharedAcceptanceConfig}; export default acceptanceConfig({ testMatch: ${twoAcceptanceSpecs} })`,
+  ],
+  [
+    'local declarations after shared defaults',
+    `${sharedAcceptanceConfig}; import { defineConfig } from '@playwright/test'; export default defineConfig({ ...acceptanceConfig(), testDir: '.', testMatch: ${twoAcceptanceSpecs} })`,
+  ],
+])('accounts for a ticket acceptance suite with %s', (kind, config) => {
+  const { directory } = acceptanceFixture(
+    config,
+    kind === 'shared defaults' ? ['journeys'] : undefined,
+  )
+  const result = row('dead-code', directory)
+  expect(result.output).toContain('dead-code: PASS')
+  expect(result.status).toBe(0)
+})
+
+it('rejects an acceptance config with a wildcard matcher', () => {
+  const { directory } = acceptanceFixture(
+    `${sharedAcceptanceConfig}; export default acceptanceConfig({ testMatch: /.*\\.spec\\.ts/ })`,
+  )
+  const result = row('dead-code', directory)
+  expect(result.status).toBe(1)
+  expect(result.output).toContain('playwright.config.ts: unsupported testMatch')
+})
+
+it('rejects an acceptance config if any declared spec is missing from the selection', () => {
+  const { directory } = acceptanceFixture(
+    `${sharedAcceptanceConfig}; export default acceptanceConfig({ testMatch: ${twoAcceptanceSpecs} })`,
+    ['journeys'],
+  )
+  const result = row('dead-code', directory)
+  expect(result.status).toBe(1)
+  expect(result.output).toContain('playwright.config.ts: expected the declared rerun.spec.ts entry')
+})
+
 it('rejects duplication involving a changed file and admits original code', () => {
   const block = Array.from(
     { length: 20 },
