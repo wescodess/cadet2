@@ -45,7 +45,7 @@ export async function compileAppCss(candidates: string[]) {
   return (await appCompiler()).build(candidates)
 }
 
-export async function buildAppCss(markup: string[] = []) {
+export async function buildAppCss(fixtureUtilities: string[] = []) {
   const compiler = await appCompiler()
   const vite = createRequire(import.meta.url).resolve('@tailwindcss/vite')
   const { Scanner } = createRequire(vite)('@tailwindcss/oxide') as Oxide
@@ -56,9 +56,5 @@ export async function buildAppCss(markup: string[] = []) {
         ? [{ base: viteRoot, pattern: '**/*', negated: false }]
         : [{ ...compiler.root, negated: false }]
   const scanner = new Scanner({ sources: [...root, ...compiler.sources] })
-  const candidates = [
-    ...scanner.scan(),
-    ...scanner.scanFiles(markup.map((content) => ({ content, extension: 'html' }))),
-  ]
-  return compiler.build(candidates)
+  return compiler.build([...scanner.scan(), ...fixtureUtilities])
 }

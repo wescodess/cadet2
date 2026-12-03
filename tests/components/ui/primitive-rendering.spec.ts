@@ -44,6 +44,8 @@ const icons = {
   'size-attribute': { size: 20 },
 }
 
+const fixtureUtilities = ['size-5', 'w-5', 'h-5']
+
 const panels = (['client', 'representative'] as const).flatMap((expression) =>
   (['light', 'dark'] as const).map((theme) => [expression, theme] as const),
 )
@@ -114,7 +116,7 @@ function reading(key: string) {
 
 beforeAll(async () => {
   const markup = await fixture()
-  const css = await buildAppCss([markup])
+  const css = await buildAppCss(fixtureUtilities)
   browser = await chromium.launch()
   const page = await browser.newPage()
   await page.setContent(
