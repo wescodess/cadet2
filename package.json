@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "nuxt build",
+    "build": "nuxt build && node scripts/quality/build-output.mjs",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
@@ -70,7 +70,9 @@
     "@tailwindcss/vite": "^4.2.0",
     "@vitejs/plugin-vue": "^6.0.4",
     "@vue/test-utils": "^2.4.6",
+    "css-tree": "3.1.0",
     "dependency-cruiser": "18.8.0",
+    "dom-accessibility-api": "0.7.0",
     "drizzle-kit": "^0.31.9",
     "eslint": "10.15.0",
     "eslint-plugin-sonarjs": "4.2.2",
@@ -95,7 +97,8 @@
     "overrides": {
       "@prisma/config>effect": "3.22.5",
       "convex@1.32.0>ws": "8.23.0",
-      "@mapbox/node-pre-gyp@2.0.3>tar": "8.0.2"
+      "@mapbox/node-pre-gyp@2.0.3>tar": "8.0.2",
+      "source-map-js": "1.2.2"
     }
   }
 }
