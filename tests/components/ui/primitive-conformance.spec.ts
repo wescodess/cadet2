@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
+import { Upload } from 'lucide-vue-next'
 import { defineComponent, h, nextTick } from 'vue'
 
 import { Accordion, AccordionItem, AccordionTrigger } from '~/components/ui/accordion'
+import { Button } from '~/components/ui/button'
 import { Checkbox } from '~/components/ui/checkbox'
 import {
   NavigationMenu,
@@ -29,7 +31,8 @@ import { Textarea } from '~/components/ui/textarea'
 import SharedControlsSpecimen from '~/specimen/SharedControlsSpecimen.vue'
 import SpecimenPanel from '~/specimen/SpecimenPanel.vue'
 
-import { appBlocks, recordBlocks, repoPath } from '../../unit/design/css-source'
+import { contrast } from '../../../scripts/design/contrast-record.mjs'
+import { appBlocks, recordBlocks, recordJson, repoPath } from '../../unit/design/css-source'
 
 const interfaceIconStroke = '1.75'
 const radioDotShare = 0.5
@@ -39,6 +42,9 @@ const approvedIconSize = 16
 const invalidHalo = '0 0 0 3px color-mix(in srgb, var(--destructive) 18%, transparent)'
 const checkRow = { client: '44px', representative: '24px' }
 const tailwindSpacing = 4
+const glyphContrast = 3
+const buttonIconSize = { client: '18px', representative: '15px', outside: '16px' }
+const unsizedIcon = "svg:not([class*='size-'])"
 
 const relay = readFileSync(repoPath('app/assets/css/relay.css'), 'utf8')
 const darkPopover = { '--popover': '#23262D', '--popover-foreground': '#E8EAEE' }
@@ -122,7 +128,7 @@ function expectInterfaceIcons(selector: string, count: number) {
   }
 }
 
-function inheritedToken(element: Element, name: string) {
+function declaredToken(element: Element, name: string) {
   for (let node: Element | null = element; node; node = node.parentElement) {
     const current = node
     const declared = themeBlocks.filter(
@@ -131,7 +137,39 @@ function inheritedToken(element: Element, name: string) {
     const value = declared.at(-1)?.[1].get(name)
     if (value) return value
   }
-  throw new Error(`${name} does not resolve on ${element.outerHTML}`)
+  return undefined
+}
+
+function inheritedToken(element: Element, name: string) {
+  const value = declaredToken(element, name)
+  if (!value) throw new Error(`${name} does not resolve on ${element.outerHTML}`)
+  return value
+}
+
+function unsizedIconSize(button: Element, icon: Element) {
+  const sizes = [...button.classList].flatMap((name) => {
+    const match = /^\[&_svg:not\(\[class\*='size-'\]\)\]:size-(.+)$/.exec(name)
+    return match?.[1] ? [match[1]] : []
+  })
+  expect(sizes).toHaveLength(1)
+  const [size = ''] = sizes
+  if (/^\d+(?:\.\d+)?$/.test(size)) return `${String(Number(size) * tailwindSpacing)}px`
+  const variable = /^\[var\((--[\w-]+),(\d+px)\)\]$/.exec(size)
+  if (!variable?.[1] || !variable[2]) throw new Error(`Unreadable button icon size ${size}`)
+  return declaredToken(icon, variable[1]) ?? variable[2]
+}
+
+function iconButton(expression?: 'client' | 'representative') {
+  return defineComponent({
+    setup: () => () =>
+      h('div', expression ? { 'data-expression': expression } : {}, [
+        h(Button, { variant: 'secondary' }, () => [
+          h(Upload, { 'aria-hidden': 'true', 'data-icon': 'unsized' }),
+          h(Upload, { 'aria-hidden': 'true', 'data-icon': 'sized', class: 'size-5' }),
+          'Upload',
+        ]),
+      ]),
+  })
 }
 
 async function openMenu(trigger: Element) {
@@ -248,6 +286,67 @@ describe('shared primitives size interface icons inside the approved 15 to 18 px
     }
     expect([...well.classList]).toEqual(
       expect.arrayContaining(['flex', 'items-center', 'justify-center']),
+    )
+  })
+})
+
+describe('Button sizes unsized icons for the expression it sits in', () => {
+  it.each([
+    ['inside the client expression', 'client', buttonIconSize.client],
+    ['inside the representative expression', 'representative', buttonIconSize.representative],
+    ['outside any expression', undefined, buttonIconSize.outside],
+  ] as const)('draws an unsized icon %s at %s', (_, expression, size) => {
+    mount(iconButton(expression), { attachTo })
+    const button = rendered('[data-slot="button"]')
+    const icon = rendered('[data-icon="unsized"]')
+    expect(button.querySelector(`:scope ${unsizedIcon}`)).toBe(icon)
+    expect(unsizedIconSize(button, icon)).toBe(size)
+  })
+
+  it('keeps the size of an icon given one explicitly', () => {
+    mount(iconButton('client'), { attachTo })
+    const button = rendered('[data-slot="button"]')
+    const sized = rendered('[data-icon="sized"]')
+    expect([...button.querySelectorAll(`:scope ${unsizedIcon}`)]).not.toContain(sized)
+    expect(sized.classList.contains('size-5')).toBe(true)
+  })
+})
+
+describe('select chevrons draw at full --muted-foreground strength', () => {
+  function expectUndimmed(chevron: Element, host: Element) {
+    expect([...chevron.classList].filter((name) => /(^|:)opacity-/.test(name))).toEqual([])
+    expect([...host.classList].filter((name) => /^opacity-/.test(name))).toEqual([])
+    expect([...chevron.classList].filter((name) => /^text-/.test(name))).toEqual([
+      'text-muted-foreground',
+    ])
+    const { light, dark } = recordJson().theme
+    for (const theme of [light, dark]) {
+      const [glyph = '', card = ''] = [theme['muted-foreground'], theme.card]
+      expect(contrast(glyph, card)).toBeGreaterThanOrEqual(glyphContrast)
+    }
+  }
+
+  it('NativeSelect chevron', () => {
+    mount(NativeSelect, { attachTo, slots: { default: '<option>Choice</option>' } })
+    expectUndimmed(
+      rendered('[data-slot="native-select-icon"]'),
+      rendered('[data-slot="native-select-wrapper"]'),
+    )
+  })
+
+  it('SelectTrigger chevron', () => {
+    mount(
+      defineComponent({
+        setup: () => () =>
+          h(Select, { modelValue: 'first' }, () =>
+            h(SelectTrigger, () => h(SelectValue, { placeholder: 'Choice' })),
+          ),
+      }),
+      { attachTo },
+    )
+    expectUndimmed(
+      rendered('[data-slot="select-trigger"] svg'),
+      rendered('[data-slot="select-trigger"]'),
     )
   })
 })

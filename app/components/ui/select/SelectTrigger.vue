@@ -30,7 +30,7 @@ const forwardedProps = useForwardProps(delegatedProps)
   >
     <slot />
     <SelectIcon as-child>
-      <ChevronDown :stroke-width="interfaceIconStroke" class="size-4 opacity-50" />
+      <ChevronDown :stroke-width="interfaceIconStroke" class="text-muted-foreground size-4" />
     </SelectIcon>
   </SelectTrigger>
 </template>

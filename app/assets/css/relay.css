@@ -21,6 +21,14 @@
 }
 
 @layer base {
+  [data-expression='client'] {
+    --button-icon-size: 18px;
+  }
+
+  [data-expression='representative'] {
+    --button-icon-size: 15px;
+  }
+
   [data-role='positive'],
   [data-turn='done'] {
     --r: var(--positive);

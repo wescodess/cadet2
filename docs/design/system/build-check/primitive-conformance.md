@@ -1,6 +1,6 @@
 # Shared primitive conformance: Relay foundation (#160, PR #171)
 
-Date: 2026-11-24. Checked against PR head `9733a9538e9492ff67b006e91413a34170294de8`; the corrections ship in the same commit as this record. Amended 2026-11-25 for the round 4 corrections (fixes 7 to 11) under the owner's decision of 2026-11-25, which also settles Q3 and Q8. Amended again on 2026-11-25 under the owner's final decision of that date, which narrows the icon stroke guard and correction 11 to #160's scope, and once more under the owner's final decision of 2026-11-25 that the guard fails closed and that each checkbox and radio row's full height activates its control. Amended for round 7 under the owner's final decision of 2026-11-25: correction 12 and the guard's fallthrough rule. The approved record wins: `docs/design/system/approved.html`, then `DESIGN.md` with its dated amendments, then the owner's build requirements on #160.
+Date: 2026-11-24. Checked against PR head `9733a9538e9492ff67b006e91413a34170294de8`; the corrections ship in the same commit as this record. Amended 2026-11-25 for the round 4 corrections (fixes 7 to 11) under the owner's decision of 2026-11-25, which also settles Q3 and Q8. Amended again on 2026-11-25 under the owner's final decision of that date, which narrows the icon stroke guard and correction 11 to #160's scope, and once more under the owner's final decision of 2026-11-25 that the guard fails closed and that each checkbox and radio row's full height activates its control. Amended for round 7 under the owner's final decision of 2026-11-25: correction 12 and the guard's fallthrough rule. Amended 2026-12-03 under the owner's decisions of that date: corrections 13 to 15; Q1, Q2, Q4, Q6 and Q7 decided; Q5 deferred. The approved record wins: `docs/design/system/approved.html`, then `DESIGN.md` with its dated amendments, then the owner's build requirements on #160.
 
 ## Scope
 
@@ -14,7 +14,7 @@ Every `app/components/ui/*` primitive changed by `git diff c9efe09...9733a95`, p
 | ID | Rule | Source |
 | --- | --- | --- |
 | Stroke | Interface icons use 1.75 px stroke. State glyphs use 2 px; they belong to `StateGlyph`, which this check leaves untouched | `DESIGN.md:241`; #160 build requirement 4; `approved.html:481`, `approved.html:750` (`svg.i` at `stroke-width="1.75"`) |
-| Icon size | Interface icons at 15 to 18 px; the checkbox tick at 14 px and the busy spinner at 16 px as rendered | `DESIGN.md:241`; `approved.html:750`, `approved.html:39` |
+| Icon size | Interface icons at 15 to 18 px; the checkbox tick at 14 px and the busy spinner at 16 px as rendered; an unsized icon inside a button at 18 px in the Client expression, 15 px in the Representative expression and 16 px outside both | `DESIGN.md:241`; `approved.html:750`, `approved.html:39`, `approved.html:866`, `approved.html:892`; owner decision 2026-12-03 (Q6) |
 | Hidden | Icons and glyphs are `aria-hidden="true"`; the adjacent word carries the meaning | `DESIGN.md:241`, `DESIGN.md:388` |
 | Sizing | Control height, padding and corners per expression; checkbox and radio box; 24 px minimum target | `DESIGN.md:146-157`, `DESIGN.md:202-209`, `DESIGN.md:299`, `DESIGN.md:365` |
 | Type | The expression type scale (Control, Body, Small, Label; 12 px hint) | `DESIGN.md:168-177`, `DESIGN.md:295-297` |
@@ -26,27 +26,27 @@ Every `app/components/ui/*` primitive changed by `git diff c9efe09...9733a95`, p
 
 ## Matrix
 
-✓ conforms · **F** fixed in this PR · — not applicable (the primitive has no such part) · N/A† not adopted by #160 · Q*n* open question below
+✓ conforms · **F** fixed in this PR · — not applicable (the primitive has no such part) · N/A† not adopted by #160 · (Q*n*) question below, decided or deferred
 
 ### Adopted
 
 | Primitive | Stroke | Icon size | Hidden | Sizing | Type | Colour | States | Focus | Elevation | Motion |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Button (`button/index.ts`, `relay.css:138`) | — | ✓ 16 px default (Q6) | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Button (`button/index.ts`, `relay.css:138`) | — | **F** unsized icons 18 px client, 15 px desk, 16 px outside (Q6) | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Spinner | **F** | ✓ 16 px | ✓ (Q1) | — | — | ✓ | ✓ loading | — | — | ✓ |
 | Kbd | — | — | — | ✓ | ✓ | ✓ | ✓ | — | — | — |
-| Label | — | — | — | — | ✓ | ✓ | Q4 | — | — | — |
+| Label | — | — | — | — | ✓ | ✓ | ✓ (Q4) | — | — | — |
 | FieldDescription | — | — | — | — | ✓ | ✓ | — | — | — | — |
 | FieldError | ✓ slot (Q5) | ✓ slot | ✓ slot | — | ✓ | ✓ | ✓ | — | — | — |
-| Input | — | — | — | ✓ | ✓ | ✓ | ✓ invalid, Q4 | ✓ | ✓ | ✓ |
-| Textarea | — | — | — | ✓ | ✓ | ✓ | ✓ invalid, Q4 | ✓ | **F** | ✓ |
-| NativeSelect | **F** | ✓ 16 px | ✓ | ✓ | ✓ | Q2 | ✓ invalid, Q4 | ✓ | ✓ | ✓ |
-| Select, SelectTrigger, SelectValue | **F** | ✓ 16 px | ✓ | ✓ | ✓ | Q2 | ✓ invalid, Q4 | ✓ | ✓ | ✓ |
-| SelectContent | — | — | — | ✓ | — | ✓ | — | — | **F** | Q7 |
-| SelectItem | **F** | ✓ 16 px | ✓ | — | — | ✓ | Q4 | ✓ | — | ✓ |
+| Input | — | — | — | ✓ | ✓ | ✓ | ✓ invalid (Q4) | ✓ | ✓ | ✓ |
+| Textarea | — | — | — | ✓ | ✓ | ✓ | ✓ invalid (Q4) | ✓ | **F** | ✓ |
+| NativeSelect | **F** | ✓ 16 px | ✓ | ✓ | ✓ | **F** (Q2) | ✓ invalid (Q4) | ✓ | ✓ | ✓ |
+| Select, SelectTrigger, SelectValue | **F** | ✓ 16 px | ✓ | ✓ | ✓ | **F** (Q2) | ✓ invalid (Q4) | ✓ | ✓ | ✓ |
+| SelectContent | — | — | — | ✓ | — | ✓ | — | — | **F** | ✓ (Q7) |
+| SelectItem | **F** | ✓ 16 px | ✓ | — | — | ✓ | ✓ (Q4) | ✓ | — | ✓ |
 | SelectScrollUpButton, SelectScrollDownButton | **F** | ✓ 16 px | ✓ | — | — | ✓ | — | — | — | — |
-| Checkbox | **F** | ✓ 14 px | ✓ | ✓ | — | ✓ | Q4 | ✓ | **F** | ✓ |
-| RadioGroup, RadioGroupItem | — | **F** dot | ✓ | ✓ | — | ✓ | Q4 | ✓ | **F** | ✓ |
+| Checkbox | **F** | ✓ 14 px | ✓ | ✓ | — | ✓ | ✓ (Q4) | ✓ | **F** | ✓ |
+| RadioGroup, RadioGroupItem | — | **F** dot | ✓ | ✓ | — | ✓ | ✓ (Q4) | ✓ | **F** | ✓ |
 | Badge (base of `StatusChip`) | ✓ 2 px glyph | ✓ 16 px | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ |
 
 ### Focus-only
@@ -73,13 +73,13 @@ Every `app/components/ui/*` primitive changed by `git diff c9efe09...9733a95`, p
 
 | Result | Adopted (160 cells) | Focus-only (78 cells) | Total |
 | --- | --- | --- | --- |
-| Conforms | 85 | 29 | 114 |
-| Fixed | 11 | 6 | 17 |
+| Conforms | 89 | 29 | 118 |
+| Fixed | 14 | 6 | 20 |
 | Not applicable (no such part) | 57 | 30 | 87 |
 | Not adopted (N/A†) | 0 | 13 | 13 |
-| Open question only | 7 | 0 | 7 |
+| Open question only | 0 | 0 | 0 |
 
-Seven conforming cells also carry a question (Q1, Q4, Q5, Q6): they meet the written rule, and the question asks whether the record means more. Q4 is one question that appears in eight cells. The 17 fixed cells come from corrections 1 to 9 below; corrections 10 to 12 sit outside the matrix.
+Before the owner's decisions of 2026-12-03, seven cells held only an open question (Q2 twice, Q4 four times, Q7 once). Q4 and Q7 kept the build, so those five cells conform; Q2 changed it, so its two cells are fixed. Q6 changed the Button icon-size cell from conforming to fixed. Ten conforming cells still name the question that settled them (Q1 once, Q4 eight times, Q7 once); FieldError's stroke cell names Q5, which is deferred. The 20 fixed cells come from corrections 1 to 9, 13 and 14 below; corrections 10 to 12 and 15 sit outside the matrix.
 
 ## Fixes
 
@@ -97,6 +97,9 @@ Seven conforming cells also carry a question (Q1, Q4, Q5, Q6): they meet the wri
 | 10 | `SharedControlsSpecimen` checkbox and radio rows | No row height: 24 px on the client, 18 px on the desk; only the 20 px label text and the box activated the control | Each row is its `Label`, carrying `min-h-check-row` (a `--spacing-check-row: var(--check-row, 44px)` alias in `relay.css`) and wrapping its control; the label keeps its `for`, the focus ring stays on the drawn box, and a click anywhere in the row toggles the control once | `--check-row`, the clickable row height: 44 px fallback on the client, 24 px on the desk (`DESIGN.md:157`, `DESIGN.md:299`); the label is the row and the activation surface (`approved.html:67`); owner decisions 2026-11-25 |
 | 11 | Every other Lucide icon in `app/components/ui` (35 files), every icon the specimens render (`ClientSpecimen`, `RepresentativeSpecimen`) and every interface icon in the Relay components they render (`SaveState`, `TurnDisc`, `ErrorSummary`) | Lucide's default `stroke-width="2"`, a literal `1.75`, or an icon map rendered through `<component :is>` | `interfaceIconStroke` on a static icon element; `SignedPlanHeader` draws its 2 px seal through `StateGlyph`, the approved `g`-class mark (`approved.html`, `.signed-mark`) | 1.75 for interface icons, 2 for state glyphs (`DESIGN.md:241`); owner decisions 2026-11-25 |
 | 12 | `SpecimenPanel` Select menus | `SelectContent` always teleported to `<body>`, outside the panel's `.dark` and `data-expression`, so the dark panels opened a light menu | `SelectContent` takes an optional `to` portal target, defaulting to `<body>` as before; each specimen panel passes a target inside its themed wrapper | Dark popover `#23262D` with `#E8EAEE` foreground (`DESIGN.md:61-62`); #160: the specimen renders every primitive in both themes and both expressions |
+| 13 | NativeSelect and SelectTrigger chevrons | 50% opacity. The native chevron drew `--muted-foreground` (2.19:1 on `--card` in light, 2.69:1 in dark). The trigger chevron drew the trigger's `--foreground`, because its colour came from a `[&_svg:not([class*=\'text-\'])]` class written with escaped quotes that Tailwind never generates | Opacity 1 and `text-muted-foreground` on each chevron itself: 6.32:1 in light, 6.66:1 in dark, measured in all four specimen panels | 3:1 for glyphs (`DESIGN.md:364`, hard rule 7); owner decision 2026-12-03 (Q2) |
+| 14 | Button, unsized icons | 16 px (`size-4`) in every context | `var(--button-icon-size, 16px)`: `--button-icon-size` is 18 px under `[data-expression='client']` and 15 px under `[data-expression='representative']` in `relay.css`, so the nearest expression wins; 16 px outside both. An icon with its own `size-*` class keeps it | 18 px client (`approved.html:866`), 15 px desk (`approved.html:892`); owner decision 2026-12-03 (Q6) |
+| 15 | App base styles (`tailwind.css`, `body`) | No font smoothing; macOS drew text heavier than approved | `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale` on `body`, app-wide | `approved.html:20`; owner decision 2026-12-03 |
 
 Correction 11 changes only the stroke binding. For the primitives it reaches that are not adopted by #160, sizing and the other rules stay with the adopting ticket. By the owner's final decision of 2026-11-25, it does not reach screens outside #160: the legacy admin, recommendations and workspace components and `app/pages/admin/audit-trail.client.vue` keep their bytes from before round 4, including the icons they pass into primitive slots.
 
@@ -114,11 +117,15 @@ The icon stroke is set on the emitted `<svg>` rather than through a CSS rule, fo
 - no ring class on the mounted Slider thumb;
 - `min-h-check-row` on each specimen checkbox and radio row, the row being the control's associated `<label>`, reading `--check-row` (44 px fallback, 24 px on the desk);
 - in both expressions, a click on each row's surface outside its text changes the checkbox and both radios exactly once, and a click on the box itself still toggles once;
-- in the Client and Representative dark panels, the Select menu opens inside its panel and resolves `--popover` `#23262D` and `--popover-foreground` `#E8EAEE`; outside a panel it still teleports to `<body>`.
+- in the Client and Representative dark panels, the Select menu opens inside its panel and resolves `--popover` `#23262D` and `--popover-foreground` `#E8EAEE`; outside a panel it still teleports to `<body>`;
+- the NativeSelect and SelectTrigger chevrons carry no opacity utility, carry `text-muted-foreground` themselves, and that token is at least 3:1 on `--card` in both themes (Q2);
+- an unsized icon inside Button resolves 18 px in the Client expression, 15 px in the Representative expression and 16 px outside both, and an icon with its own `size-*` class is left out of that rule (Q6).
+
+`tests/unit/design/foundation.spec.ts` checks that the app's `body` rule carries the same `-webkit-font-smoothing` and `-moz-osx-font-smoothing` declarations as approved.html's `body` rule (correction 15).
 
 jsdom does not compute `stroke-width`, sizes or other properties from style sheets, so CSS-only values are read from `relay.css` and `tokens.css`, as `tests/unit/design/foundation.spec.ts` does.
 
-Red at `9733a95`: 12 of 12 fail. Green at `a3b22ae`: 12 of 12 pass. The round 4 additions were red at `a3b22ae` (5 of the 17 cases fail) and are green with corrections 7 to 10. The row-activation case was red at `0457a11` in both expressions, because a click on the row left the checkbox unchanged, and is green with the label as the row. The dark-panel menu cases were red at `ac5af3a`, where the menu landed outside its panel, and are green with correction 12.
+Red at `9733a95`: 12 of 12 fail. Green at `a3b22ae`: 12 of 12 pass. The round 4 additions were red at `a3b22ae` (5 of the 17 cases fail) and are green with corrections 7 to 10. The row-activation case was red at `0457a11` in both expressions, because a click on the row left the checkbox unchanged, and is green with the label as the row. The dark-panel menu cases were red at `ac5af3a`, where the menu landed outside its panel, and are green with correction 12. The 2026-12-03 cases were red at `dafa45c`: both chevrons carried `opacity-50`, the Client and Representative button icons resolved 16 px, and the app `body` had no smoothing. They are green with corrections 13 to 15. The outside-expression and explicit-size button cases passed at `dafa45c` too; they guard behaviour the decision keeps.
 
 `tests/unit/design/interface-icon-stroke.spec.ts` guards the stroke statically, with the rule in `tests/unit/design/icon-stroke-guard.ts`. By the owner's final decision of 2026-11-25 it fails closed: any Lucide use it cannot positively verify fails, naming the file, the line and the construct. It is never skipped.
 
@@ -144,15 +151,15 @@ The guard catches accidental omissions, not deliberate obfuscation. By the owner
 
 ## Open questions
 
-Q1, Q2 and Q4 to Q7 still need the owner or the design gate; nothing was changed for them. Q3 and Q8 are decided.
+Q1 to Q4 and Q6 to Q8 are decided. Q5 is deferred.
 
-1. **Q1, Spinner shape.** `approved.html:39` draws the busy indicator as a 16 px CSS ring with a 2 px border, not a Lucide icon. `DESIGN.md:295` names `ui/spinner` (Lucide `Loader2`), and `DESIGN.md:241` puts Lucide icons at 1.75. The build follows `DESIGN.md` and #160 requirement 4. Is the Lucide loader at 1.75 the intended busy indicator, or should it be the specimen's ring? The specimens mark the spinner `aria-hidden` beside the action word; standalone, the primitive keeps `role="status"` and the label “Loading”.
-2. **Q2, select chevrons at 50% opacity.** NativeSelect and SelectTrigger draw the chevron in `--muted-foreground` at 50% opacity: 2.19:1 on `--card` in light and 2.69:1 in dark (6.32 and 6.66 at full strength). Hard rule 7 (`DESIGN.md:364`) requires 3:1 for glyphs and input boundaries; the specimen has no select. Does the chevron count, and should it drop the opacity?
+1. **Q1, Spinner shape. Decided by the owner on 2026-12-03:** Lucide `Loader2` at 1.75 stays the busy indicator. No code change. `approved.html:39` draws the busy indicator as a 16 px CSS ring with a 2 px border; `DESIGN.md:295` names `ui/spinner` (Lucide `Loader2`), and `DESIGN.md:241` puts Lucide icons at 1.75. The specimens mark the spinner `aria-hidden` beside the action word; standalone, the primitive keeps `role="status"` and the label “Loading”.
+2. **Q2, select chevrons at 50% opacity. Decided by the owner on 2026-12-03:** the chevrons drop the opacity and draw at full `--muted-foreground` strength, 6.32:1 on `--card` in light and 6.66:1 in dark, meeting hard rule 7 (`DESIGN.md:364`, 3:1 for glyphs). Correction 13. At 50% they measured 2.19:1 and 2.69:1.
 3. **Q3, textarea shadow. Decided by the owner on 2026-11-25:** no shadow inside either expression; the invalid halo stays. Correction 9. The record did not list shadcn's `shadow-xs` among the approved shadows (`DESIGN.md:216-220`).
-4. **Q4, disabled fields.** Input, Textarea, NativeSelect, SelectTrigger, SelectItem, Checkbox, Radio and Label dim to 50% opacity when disabled. The record defines a disabled style only for Button (`--muted` fill, `DESIGN.md:295`; `approved.html:37`). What should a disabled field look like?
-5. **Q5, FieldError without a slot.** The rule asks for an error “with an icon” (`DESIGN.md:297`). Both specimens pass the 18 px `circle-alert` at 1.75 through the slot. The `errors` prop path renders text only and has no consumer yet. Should the primitive draw the icon itself, and once per list or once per error?
-6. **Q6, icons inside buttons.** Button sizes unsized icons at 16 px, inside the 15 to 18 px range. The specimen's icon buttons draw 18 px on the client (`approved.html:866`) and 15 px on the desk (`approved.html:892`). Should button icons take those per-expression sizes?
-7. **Q7, Select menu motion.** SelectContent opens with fade, a 95% zoom and a 2 px slide. The motion table (`DESIGN.md:228-237`) covers tints, the detail pane, list selection and spinners only. Is an opening menu allowed to animate? Under reduced motion it is already a plain 120 ms fade, with no zoom or slide.
+4. **Q4, disabled fields. Decided by the owner on 2026-12-03:** disabled fields stay at 50% opacity. No code change. Input, Textarea, NativeSelect, SelectTrigger, SelectItem, Checkbox, Radio and Label dim to 50% when disabled; the record defines a separate disabled style only for Button (`--muted` fill, `DESIGN.md:295`; `approved.html:37`).
+5. **Q5, FieldError without a slot. Deferred by the owner on 2026-12-03** to the first ticket that uses the `errors` prop. The rule asks for an error “with an icon” (`DESIGN.md:297`). Both specimens pass the 18 px `circle-alert` at 1.75 through the slot. The `errors` prop path renders text only and has no consumer yet; that ticket decides whether the primitive draws the icon itself, and once per list or once per error.
+6. **Q6, icons inside buttons. Decided by the owner on 2026-12-03:** an unsized icon inside Button takes the per-expression size from approved.html, 18 px in the Client expression (`approved.html:866`) and 15 px in the Representative expression (`approved.html:892`), and stays 16 px outside an expression. An icon given an explicit size keeps it. Correction 14.
+7. **Q7, Select menu motion. Decided by the owner on 2026-12-03:** the opening motion stays: fade, a 95% zoom and a 2 px slide over 150 ms, and under reduced motion a plain 120 ms fade with no zoom or slide. No code change. The motion table (`DESIGN.md:228-237`) does not list menus.
 8. **Q8, resizable grip. Decided by the owner on 2026-11-25:** the grip grows to 16 px, and its well grows to hold it centred and unclipped. Correction 8. The desk panes use `ui/resizable` (`DESIGN.md:310`).
 
 ## Not adopted, recorded for the adopting ticket

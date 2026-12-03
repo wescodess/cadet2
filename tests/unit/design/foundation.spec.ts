@@ -6,12 +6,29 @@ import { repoPath } from './css-source'
 
 const theme = readFileSync(repoPath('app/assets/css/tailwind.css'), 'utf8')
 const relay = readFileSync(repoPath('app/assets/css/relay.css'), 'utf8')
+const approved = readFileSync(repoPath('docs/design/system/approved.html'), 'utf8')
 
 function rule(css: string, selector: string) {
   const start = css.indexOf(`${selector} {`)
   if (start < 0) throw new Error(`Missing ${selector}`)
   return css.slice(start, css.indexOf('}', start) + 1)
 }
+
+describe('Relay foundation text rendering', () => {
+  it('smooths text app-wide exactly as the approved body does', () => {
+    const smoothing = (css: string) =>
+      [...css.matchAll(/(-(?:webkit|moz-osx)-font-smoothing):\s*([\w-]+)/g)].map(
+        ([, property, value]) => `${String(property)}: ${String(value)}`,
+      )
+    const approvedBody = /(?:^|[}\s])body\s*{([^}]*)}/.exec(approved)?.[1] ?? ''
+    expect(smoothing(approvedBody)).toEqual([
+      '-webkit-font-smoothing: antialiased',
+      '-moz-osx-font-smoothing: grayscale',
+    ])
+    const appBody = theme.slice(theme.indexOf('@layer base {'))
+    expect(smoothing(rule(appBody, 'body'))).toEqual(smoothing(approvedBody))
+  })
+})
 
 describe('Relay focus, motion and edges', () => {
   it('draws the 2 px ultramarine focus ring outside every layer, so no utility can hide it', () => {
