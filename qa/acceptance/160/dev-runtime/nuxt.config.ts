@@ -1,4 +1,11 @@
+import type { Nuxt } from 'nuxt/schema'
+
 export default {
+  modules: [
+    (_options: unknown, nuxt: Nuxt) => {
+      nuxt.options.devtools = { enabled: false }
+    },
+  ],
   nitro: { externals: { inline: [/convex\/_generated/] } },
   vite: {
     server: {

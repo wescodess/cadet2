@@ -3,8 +3,7 @@
 Independent oracles are #160, parent #72, DESIGN.md and its dated amendments,
 GLOSSARY.md, the approved Relay record, the token files and the A11Y/PA-10/11
 profiles in the portal QA plan. UI actions use accessible roles and names.
-Computed styles and axe are diagnostics. The whole-document axe report includes
-the Nuxt DevTools overlay when the project enables it.
+Computed styles and axe are diagnostics. The QA dev layer disables Nuxt DevTools so the whole-document axe scan covers the specimen without the development-only overlay recorded in the [build check](../../../docs/design/system/build-check/README.md#accessibility).
 
 ## Run on dev
 
